@@ -1,13 +1,14 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .models import MovieSearch, MovieData
+from django.contrib.auth.decorators import login_required
 from omdbapi.movie_search import GetMovie
 from datetime import datetime, timedelta
 
 # Initialize OMDB API
 movie_api = GetMovie(api_key='501181a6')
 
-
+@login_required
 def index(request):
     recent_searches = MovieSearch.objects.values('id', 'movie_name').distinct().order_by('-search_date')[:10]
     
@@ -19,7 +20,7 @@ def index(request):
     }
     return render(request, 'index.html', context)
 
-
+@login_required
 def search_movie(request):
     """Handle movie search request"""
     context = {
@@ -99,6 +100,7 @@ def search_movie(request):
             context['search_query'] = movie_name
     
     return render(request, 'index.html', context)
+@login_required
 def search_by_history(request, movie_name):
     """Handle search when clicking on recent searches"""
     if request.method == 'POST':
@@ -107,16 +109,16 @@ def search_by_history(request, movie_name):
         request.method = 'POST'
         return search_movie(request)
     
-    return redirect('index')
+    return redirect('movies:index')
 
-
+@login_required
 def clear_history(request):
     """Clear all search history"""
     if request.method == 'POST':
         MovieSearch.objects.all().delete()
-    return redirect('index')
+    return redirect('movies:index')
 
-
+@login_required
 def delete_search(request, search_id):
     """Delete a specific search from history"""
     try:
@@ -124,8 +126,7 @@ def delete_search(request, search_id):
         search.delete()
     except MovieSearch.DoesNotExist:
         pass
-    return redirect('index')
-
+    return redirect('movies:index')
 
 def fetch_from_api(movie_name):
     """

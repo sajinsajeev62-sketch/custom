@@ -5,7 +5,6 @@
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #bee6f1 0%, #c9e5f0 100%);
@@ -21,7 +20,18 @@ body {
     margin: 0 auto;
     gap: 20px;
 }
-
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-family: sans-serif;
+  }
+  .button:hover {
+    background-color: #1d4ed8;
+  }
 /* ========== SIDEBAR ========== */
 .sidebar {
     width: 280px;
